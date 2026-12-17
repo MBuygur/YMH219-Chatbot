@@ -144,29 +144,39 @@ public partial class AnaForm : Form
         KullaniciYaz(Mesaj.Kullanici(metin));
         txtMesaj.Clear();
         IstekBasladi();
+        ChatHatasi? hata = null;
         try
         {
             Mesaj yanit = await _servis.GonderAsync(metin, _iptal!.Token);
+            IstekBitti();
             BotYaz(yanit, _servis.Model);
             DurumYaz($"Yanıt alındı ({_sure.Elapsed.TotalSeconds:0.0} sn) · {_servis.Model}", Color.DarkGreen);
         }
-        catch (ChatHatasi hata)
+        catch (ChatHatasi h)
         {
-            NotYaz(hata.Message + " (Mesajınız bağlama eklenmedi; kutuya geri yazıldı.)", HataRengi);
-            DurumYaz(hata.Message, HataRengi);
-            txtMesaj.Text = metin;
-            MessageBox.Show(this, hata.Message, "Yanıt alınamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            hata = h;
         }
         catch (OperationCanceledException)
         {
+            IstekBitti();
             NotYaz("İstek iptal edildi; mesaj bağlama eklenmedi ve kutuya geri yazıldı.");
             DurumYaz("İstek iptal edildi.", SystemColors.ControlText);
             txtMesaj.Text = metin;
         }
         finally
         {
-            IstekBitti();
+            if (_iptal != null) IstekBitti();
             BaglamGuncelle();
+        }
+
+        if (hata != null)
+        {
+            // Arayüz önce normale döner, sonra kullanıcı uyarılır (uyarı kutusu açıkken "yazıyor" görünmesin)
+            NotYaz(hata.Message + " (Mesajınız bağlama eklenmedi; kutuya geri yazıldı.)", HataRengi);
+            DurumYaz(hata.Message, HataRengi);
+            txtMesaj.Text = metin;
+            MessageBox.Show(this, hata.Message, "Yanıt alınamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            txtMesaj.Focus();
         }
     }
 

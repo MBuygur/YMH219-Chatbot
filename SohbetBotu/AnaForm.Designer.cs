@@ -116,6 +116,7 @@ partial class AnaForm
         rtbSohbet.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         rtbSohbet.BackColor = Color.White;
         rtbSohbet.BorderStyle = BorderStyle.FixedSingle;
+        rtbSohbet.DetectUrls = false;
         rtbSohbet.Font = new Font("Segoe UI", 10.5F);
         rtbSohbet.Location = new Point(12, 46);
         rtbSohbet.Name = "rtbSohbet";
