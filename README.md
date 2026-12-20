@@ -112,13 +112,25 @@ Ollama'ya gönderilen istek gövdesi örneği:
 
 ## Ekran Görüntüleri
 
-**Servise ulaşılamadığında (Ollama kapalı) gösterilen hata mesajı — uygulama kapanmaz**
+**1. "NTP ders asistanı" rolüyle sohbet — botun yanıtında başlıklar ve C# kod bloğu biçimlendirilmiş olarak görünür**
+
+![Ders asistanı rolüyle sohbet](docs/ekran-goruntuleri/01-sohbet-ve-kod.png)
+
+**2. Bağlamın korunması — bot, önceki mesajdaki adı ve sorulan konuyu hatırlıyor (durum çubuğu: "Bağlam: 4 mesaj")**
+
+![Bağlam korunuyor](docs/ekran-goruntuleri/02-baglam-korunuyor.png)
+
+**3. Servise ulaşılamadığında (Ollama kapalı) gösterilen hata mesajı — uygulama kapanmaz**
 
 ![Servis kapalı hata mesajı](docs/ekran-goruntuleri/03-servis-kapali-hata.png)
 
-**Bot rolü seçimi (sistem talimatı) ve `/yardim` komutu**
+**4. Bot rolü seçimi (sistem talimatı) ve `/yardim` komutu**
 
 ![Bot rolü ve komutlar](docs/ekran-goruntuleri/04-rol-ve-komutlar.png)
+
+**5. `/temizle` komutundan sonra — geçmiş silindiği için bot artık adı bilmiyor (bağlam sıfırlandı)**
+
+![Temizle sonrası](docs/ekran-goruntuleri/05-temizle-sonrasi.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
@@ -131,6 +143,11 @@ Ollama'ya gönderilen istek gövdesi örneği:
 - Markdown biçimlendirmesi yalnızca temel öğeleri (kalın, satır içi kod, kod bloğu, başlık, madde) destekler.
 - Uygulama Windows Forms kullandığı için yalnızca Windows'ta çalışır.
 - Uygulama yasal ve eğitsel amaçla geliştirilmiştir.
+
+**Test notu:** Uygulama Ollama 0.40.23 ve `gemma3:4b` ile (NVIDIA RTX 4060 Laptop GPU) denenmiştir; yanıtlar
+genellikle 1–15 saniyede gelmiştir. `ChatServisi` ayrıca bir konsol test programıyla denenmiştir: boş/uzun mesaj,
+servis kapalı, hata sonrası geçmişin değişmemesi, model listesi, bağlamın korunması, temizlik sonrası bağlamın
+silinmesi ve olmayan model durumlarının tamamı beklendiği gibi sonuçlanmıştır.
 
 ## Öğrenci Bilgileri
 
