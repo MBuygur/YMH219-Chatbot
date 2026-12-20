@@ -116,6 +116,10 @@ Ollama'ya gönderilen istek gövdesi örneği:
 
 ![Servis kapalı hata mesajı](docs/ekran-goruntuleri/03-servis-kapali-hata.png)
 
+**Bot rolü seçimi (sistem talimatı) ve `/yardim` komutu**
+
+![Bot rolü ve komutlar](docs/ekran-goruntuleri/04-rol-ve-komutlar.png)
+
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
 - Uygulama yerel Ollama sunucusuna bağımlıdır; Ollama kurulu ve çalışır durumda olmalı, model önceden indirilmelidir.
